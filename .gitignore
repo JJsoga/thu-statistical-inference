@@ -1,0 +1,26 @@
+# Only keep the public study site and its five print editions.
+/*
+!/.gitignore
+!/.gitattributes
+!/.nojekyll
+!/README.md
+!/index.html
+!/study.html
+!/assets/
+!/vendor/
+!/content/
+!/downloads/
+/downloads/*
+!/downloads/cheatsheet.pdf
+!/downloads/cheatsheet-marked.pdf
+!/downloads/outline.pdf
+!/downloads/mock-exam.pdf
+!/downloads/mock-solutions.pdf
+**/.DS_Store
+**/Thumbs.db
+**/.env*
+**/*.tmp
+**/*.bak
+**/*.log
+**/*.map
+**/*.zip

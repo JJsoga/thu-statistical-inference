@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'"
+    />
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <title>互动讲解 · 清华大学统计推断复习</title>
+    <meta
+      name="description"
+      content="学习抽样分布、区间、假设检验、回归、方差分析和非参数检验。按题意对照双面 A4 速查表，展开各步推导和自编题解。"
+    />
+    <link rel="stylesheet" href="vendor/katex/katex.min.css" />
+    <link rel="stylesheet" href="assets/study.css" />
+    <script defer src="vendor/katex/katex.min.js"></script>
+    <script defer src="content/lessons.js"></script>
+    <script defer src="content/atlas.js"></script>
+    <script defer src="content/comparisons.js"></script>
+    <script defer src="content/notes.js"></script>
+    <script defer src="content/practice.js"></script>
+    <script defer src="assets/study.js"></script>
+  </head>
+  <body>
+    <div id="app">
+      <a class="skipLink" href="#center">跳至正文</a>
+      <header>
+        <div class="bar">
+          <a class="brand" href="index.html" aria-label="清华大学统计推断复习，返回首页"
+            ><img src="assets/mark.svg" width="36" height="36" alt="" /><span
+              >统计推断<small>清华大学 · 非官方复习笔记</small></span
+            ></a
+          >
+          <nav aria-label="学习导航">
+            <button data-mode="learn">知识主线</button><button data-mode="read">逐块读表</button>
+            <button data-mode="compare">方法对照</button><button data-mode="work">专项练习</button
+            ><button data-mode="sample">综合练习</button>
+          </nav>
+          <div class="studyActions">
+            <a class="resources" href="index.html#downloads">资料下载</a>
+            <button class="printBtn" id="print" title="仅打印九页知识提纲">打印提纲</button>
+          </div>
+        </div>
+      </header>
+      <div class="grid">
+        <aside id="left" aria-label="章节与进度"></aside>
+        <main id="center" tabindex="-1" aria-label="当前内容">
+          <p class="muted loading">正在排版公式…</p>
+          <noscript
+            >互动讲解需要启用 JavaScript。也可以<a href="index.html#downloads">直接下载复习资料</a
+            >。</noscript
+          >
+        </main>
+        <aside id="a4" aria-label="速查表对照"></aside>
+      </div>
+      <footer>
+        清华大学统计推断复习 · 个人整理，非官方资料　<a href="index.html#downloads">下载双面 A4 和模拟卷</a
+        >　<button id="clearProgress">清除本机进度</button>
+      </footer>
+    </div>
+    <dialog id="zoom" aria-labelledby="zoomTitle">
+      <div id="zoomNav">
+        <strong id="zoomTitle">双面 A4</strong><button id="switchPage">翻面</button
+        ><button id="bigger">放大整面</button><button id="toggleZoom">放大</button
+        ><button id="closeZoom">关闭 ×</button>
+      </div>
+      <section id="viewer"></section>
+    </dialog>
+    <div id="paper"></div>
+  </body>
+</html>

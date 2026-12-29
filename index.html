@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'"
+    />
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <title>清华大学统计推断复习 · 知识主线与双面 A4 速查表</title>
+    <meta
+      name="description"
+      content="清华大学统计推断课程的个人复习笔记。按知识主线学推断，在双面 A4 速查表上定位公式，配合自编练习和模拟卷核对理解。非官方资料。"
+    />
+    <link rel="stylesheet" href="assets/home.css" />
+    <script defer src="content/atlas.js"></script>
+    <script defer src="content/notes.js"></script>
+    <script defer src="content/practice.js"></script>
+    <script defer src="assets/home.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">跳至正文</a>
+    <header>
+      <div class="wrap top">
+        <a href="index.html" class="brand"
+          ><img src="assets/mark.svg" width="37" height="37" alt="" /><span
+            >统计推断<small>清华大学 · 非官方复习笔记</small></span
+          ></a
+        >
+        <nav aria-label="首页导航">
+          <a href="#route">复习路线</a><a href="#methods">方法对照</a><a href="#downloads">资料下载</a>
+          <a class="github" href="https://github.com/JJsoga/thu-statistical-inference" rel="noreferrer"
+            >GitHub <span aria-hidden="true">↗</span></a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <div class="hero wrap">
+        <section class="intro" aria-labelledby="title">
+          <div class="eyebrow"><span class="dash"></span>课程复习笔记 <span class="sep"></span> 个人整理</div>
+          <h1 id="title">清华大学<span>统计推断复习</span></h1>
+          <p>
+            从题目条件找到合适的统计量，再看它为什么服从这个分布。可以顺着九条主线读，也可以从双面 A4
+            上的一行公式开始。
+          </p>
+          <div class="actions">
+            <a class="primary" href="study.html#learn/0">开始复习 <span aria-hidden="true">→</span></a
+            ><a class="secondary" href="study.html#read/tails">逐块读速查表</a>
+          </div>
+          <div class="quick">
+            <a href="#downloads">下载双面 A4</a><span aria-hidden="true">/</span
+            ><a href="study.html#work/7.1">34 道专项练习</a><span aria-hidden="true">/</span
+            ><a href="study.html#sample/S1">6 道综合练习</a>
+          </div>
+        </section>
+        <section id="demo" class="demo" aria-labelledby="demoTitle">
+          <div class="demoHead">
+            <h2 id="demoTitle">同一个观测值，选哪一侧？</h2>
+            <a href="study.html#read/tail">看原理 ↗</a>
+          </div>
+          <p class="demoSub">原假设下 Z 服从标准正态分布，显著性水平 α = 0.05</p>
+          <div class="modes" role="group" aria-label="备择方向">
+            <button type="button" data-tail="both" aria-pressed="true">双侧 <span>μ ≠ μ₀</span></button>
+            <button type="button" data-tail="right" aria-pressed="false">右侧 <span>μ &gt; μ₀</span></button>
+            <button type="button" data-tail="left" aria-pressed="false">左侧 <span>μ &lt; μ₀</span></button>
+          </div>
+          <svg id="curve" viewBox="0 0 440 156" role="img" aria-labelledby="curveTitle curveDesc">
+            <title id="curveTitle">标准正态分布下的 p 值</title>
+            <desc id="curveDesc">阴影是原假设下至少和观测结果一样极端的概率。</desc>
+            <g id="grid"></g>
+            <path id="densityFill" fill="#eff6f5"></path>
+            <path id="probability" fill="#389d8d"></path>
+            <path
+              id="density"
+              fill="none"
+              stroke="#103f50"
+              stroke-linejoin="round"
+              stroke-width="2.35"
+            ></path>
+            <path d="M13 129 H427" fill="none" stroke="#819c9e" stroke-width="1"></path>
+            <g id="ticks"></g>
+            <path id="mirror" stroke="#34867e" stroke-width="1.3" stroke-dasharray="4 3"></path>
+            <path id="obs" stroke="#b35027" stroke-width="1.6" stroke-dasharray="4 3"></path>
+            <circle id="dot" r="4.5" fill="#b35027" stroke="#fff" stroke-width="1.65"></circle>
+            <text id="obsText" text-anchor="middle" fill="#9f411d" font-size="13" font-weight="600"></text>
+          </svg>
+          <div class="slider">
+            <label for="z">观测值 <output id="zShow" for="z">1.80</output></label
+            ><input
+              id="z"
+              type="range"
+              min="-3.5"
+              max="3.5"
+              step="0.01"
+              value="1.8"
+              aria-label="标准正态观测值"
+            />
+          </div>
+          <div class="result" aria-live="polite">
+            <span>阴影面积 <strong id="pShow">p = 0.0719</strong></span
+            ><b id="verdict">不拒绝 H₀</b>
+          </div>
+          <p class="caution">拖动观测值或切换方向。实际检验应事先确定备择。</p>
+        </section>
+      </div>
+      <noscript
+        ><div class="wrap">
+          启用 JavaScript 后可以使用互动功能，也可直接<a href="#downloads">下载 PDF</a>。
+        </div></noscript
+      >
+      <div class="wrap">
+        <section class="finder" aria-label="检索本站内容">
+          <div>
+            <h2>查一个知识点</h2>
+            <p>速查表、概念问答及自编题</p>
+          </div>
+          <div class="search">
+            <div class="inputLine">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                width="21"
+                height="21"
+                aria-hidden="true"
+              >
+                <circle cx="10.5" cy="10.5" r="7" />
+                <path d="m16 16 5 5" />
+              </svg>
+              <input
+                id="query"
+                type="search"
+                placeholder="搜公式、题型或检验条件…"
+                autocomplete="off"
+                aria-label="搜索知识点"
+                aria-controls="matches"
+              />
+              <button type="button" id="searchButton">搜索</button>
+            </div>
+            <div class="hints">
+              <span>试试</span><button data-search="韦尔奇">韦尔奇</button
+              ><button data-search="似然比">似然比</button><button data-search="功效">功效</button
+              ><button data-search="秩和">秩和</button>
+            </div>
+          </div>
+          <div class="matches" id="matches" hidden>
+            <div class="summary">
+              <span id="matchCount" role="status"></span><button id="clear">清空</button>
+            </div>
+            <div id="links"></div>
+          </div>
+        </section>
+        <section id="route" class="block">
+          <div class="sectionHead">
+            <div>
+              <div class="eyebrow">01　 /　知识主线</div>
+              <h2>从抽样分布到检验</h2>
+            </div>
+            <a href="downloads/outline.pdf">九页提纲 PDF ↗</a>
+          </div>
+          <p class="sectionNote">每节都能对照速查表，展开概念问答，再用一道改变条件的小题检查理解。</p>
+          <div class="routes">
+            <a href="study.html#learn/0"
+              ><span class="letter">A</span>
+              <div>
+                <h3>抽样分布</h3>
+                <p>均值的标准误怎样算？什么时候用 t 分布？</p>
+              </div>
+              <span class="arrow" aria-hidden="true">↗</span></a
+            >
+            <a href="study.html#learn/1"
+              ><span class="letter">B</span>
+              <div>
+                <h3>区间与覆盖</h3>
+                <p>单侧限、同时覆盖和极值区间怎么推？</p>
+              </div>
+              <span class="arrow" aria-hidden="true">↗</span></a
+            >
+            <a href="study.html#learn/2"
+              ><span class="letter">C</span>
+              <div>
+                <h3>检验与功效</h3>
+                <p>拒绝域、p 值和功效分别固定了什么？</p>
+              </div>
+              <span class="arrow" aria-hidden="true">↗</span></a
+            >
+            <a href="study.html#learn/3"
+              ><span class="letter">D</span>
+              <div>
+                <h3>两组与配对</h3>
+                <p>配对、合并方差和韦尔奇怎样选？</p>
+              </div>
+              <span class="arrow" aria-hidden="true">↗</span></a
+            >
+            <a href="study.html#learn/4"
+              ><span class="letter">E</span>
+              <div>
+                <h3>似然比检验</h3>
+                <p>拟合两次以后，能否得到精确检验？</p>
+              </div>
+              <span class="arrow" aria-hidden="true">↗</span></a
+            >
+            <a href="study.html#learn/5"
+              ><span class="letter">F</span>
+              <div>
+                <h3>最强检验</h3>
+                <p>一个固定备择的结论，何时对整个半轴成立？</p>
+              </div>
+              <span class="arrow" aria-hidden="true">↗</span></a
+            >
+            <a href="study.html#learn/6"
+              ><span class="letter">G</span>
+              <div>
+                <h3>线性回归</h3>
+                <p>检验一个系数和一组约束有什么区别？</p>
+              </div>
+              <span class="arrow" aria-hidden="true">↗</span></a
+            >
+            <a href="study.html#learn/7"
+              ><span class="letter">H</span>
+              <div>
+                <h3>方差分析</h3>
+                <p>哪些平方和反映了模型受到的限制？</p>
+              </div>
+              <span class="arrow" aria-hidden="true">↗</span></a
+            >
+            <a href="study.html#learn/8"
+              ><span class="letter">I</span>
+              <div>
+                <h3>非参数与分布检验</h3>
+                <p>符号、秩、频数和经验分布各保留了什么？</p>
+              </div>
+              <span class="arrow" aria-hidden="true">↗</span></a
+            >
+          </div>
+        </section>
+        <section id="methods" class="block">
+          <div class="sectionHead">
+            <div>
+              <div class="eyebrow">02　 /　方法对照</div>
+              <h2>题目改一个条件，方法怎么变？</h2>
+            </div>
+          </div>
+          <p class="sectionNote">选表后点任意一行，可查看推导、适用条件和对应的原式。</p>
+          <div class="tables">
+            <a href="study.html#compare/base/1"><span>01</span>抽样分布与自由度<b aria-hidden="true">→</b></a>
+            <a href="study.html#compare/cover/1"><span>02</span>区间与联合覆盖<b aria-hidden="true">→</b></a>
+            <a href="study.html#compare/decision/1"
+              ><span>03</span>判决、功效与样本量<b aria-hidden="true">→</b></a
+            >
+            <a href="study.html#compare/means/1"
+              ><span>04</span>独立、配对与倍数关系<b aria-hidden="true">→</b></a
+            >
+            <a href="study.html#compare/counting/1"
+              ><span>05</span>计数、比例与随机化<b aria-hidden="true">→</b></a
+            >
+            <a href="study.html#compare/lrt/1"><span>06</span>似然比化简<b aria-hidden="true">→</b></a>
+            <a href="study.html#compare/models/1"
+              ><span>07</span>似然比的特殊情形<b aria-hidden="true">→</b></a
+            >
+            <a href="study.html#compare/best/1"><span>08</span>最强性与拒绝方向<b aria-hidden="true">→</b></a>
+            <a href="study.html#compare/regression/1"
+              ><span>09</span>回归中的 t 与 F<b aria-hidden="true">→</b></a
+            >
+            <a href="study.html#compare/anova/1"
+              ><span>10</span>平方和与方差分析<b aria-hidden="true">→</b></a
+            >
+            <a href="study.html#compare/nonparam/1"
+              ><span>11</span>配对、符号与秩<b aria-hidden="true">→</b></a
+            >
+            <a href="study.html#compare/distribution/1"
+              ><span>12</span>频数表与分布检验<b aria-hidden="true">→</b></a
+            >
+          </div>
+        </section>
+        <section id="downloads" class="block">
+          <div class="sectionHead">
+            <div>
+              <div class="eyebrow">03　 /　资料下载</div>
+              <h2>打印与离线复习</h2>
+            </div>
+            <a
+              class="zip"
+              href="https://github.com/JJsoga/thu-statistical-inference/archive/refs/heads/main.zip"
+              rel="noreferrer"
+              >整站离线包 ZIP ↓</a
+            >
+          </div>
+          <p class="sectionNote">
+            选一份速查表，用 A4 横向、双面短边翻转打印。下载整站后，解压并双击 index.html 即可离线使用。
+          </p>
+          <div class="downloads">
+            <article>
+              <div class="doc"><span>PDF</span> 2 页　·　横向</div>
+              <h3><a href="downloads/cheatsheet.pdf">双面 A4 速查表</a></h3>
+              <p>公式、使用条件和关键推导，适合自己做标记。</p>
+              <div class="dlActions">
+                <a href="downloads/cheatsheet.pdf">在线阅读 ↗</a
+                ><a href="downloads/cheatsheet.pdf" download aria-label="下载双面 A4 速查表">下载 ↓</a>
+              </div>
+            </article>
+            <article>
+              <div class="doc"><span>PDF</span> 2 页　·　横向</div>
+              <h3><a href="downloads/cheatsheet-marked.pdf">双面 A4 划重点版</a></h3>
+              <p>高亮题目特征，用框线标明常用结论。</p>
+              <div class="dlActions">
+                <a href="downloads/cheatsheet-marked.pdf">在线阅读 ↗</a
+                ><a href="downloads/cheatsheet-marked.pdf" download aria-label="下载双面 A4 划重点版"
+                  >下载 ↓</a
+                >
+              </div>
+            </article>
+            <article>
+              <div class="doc"><span>PDF</span> 9 页　·　纵向</div>
+              <h3><a href="downloads/outline.pdf">九页知识提纲</a></h3>
+              <p>每条主线一页，附自测题与对应的速查表位置。</p>
+              <div class="dlActions">
+                <a href="downloads/outline.pdf">在线阅读 ↗</a
+                ><a href="downloads/outline.pdf" download aria-label="下载九页知识提纲">下载 ↓</a>
+              </div>
+            </article>
+            <article>
+              <div class="doc"><span>PDF</span> 6 页　·　100 分</div>
+              <h3><a href="downloads/mock-exam.pdf">自编模拟卷</a></h3>
+              <p>6 道大题，按 150 分钟设计，附常用临界值。</p>
+              <div class="dlActions">
+                <a href="downloads/mock-exam.pdf">在线阅读 ↗</a
+                ><a href="downloads/mock-exam.pdf" download aria-label="下载自编模拟卷">下载 ↓</a>
+              </div>
+            </article>
+            <article>
+              <div class="doc"><span>PDF</span> 6 页　·　含评分</div>
+              <h3><a href="downloads/mock-solutions.pdf">模拟卷详细解答</a></h3>
+              <p>逐题列出判断依据、计算过程与参考评分。</p>
+              <div class="dlActions">
+                <a href="downloads/mock-solutions.pdf">在线阅读 ↗</a
+                ><a href="downloads/mock-solutions.pdf" download aria-label="下载模拟卷详细解答">下载 ↓</a>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="about">
+          <h2>关于这份笔记</h2>
+          <div>
+            <p>
+              这是围绕清华大学统计推断课程整理的个人复习资料，重点为区间估计、假设检验及其应用，补充抽样分布等先修知识，未纳入贝叶斯推断。本站与学校及课程组无隶属关系。练习、模拟情境和参考评分仅用于自测，具体要求请以当学期课程通知为准。
+            </p>
+            <p>
+              公开版使用重新编写的练习与问答，未附课程原件或原始作业数据。学习进度保存在当前浏览器，可在互动页底部清除。发现错误时，欢迎在
+              <a href="https://github.com/JJsoga/thu-statistical-inference/issues" rel="noreferrer"
+                >GitHub 提交勘误 ↗</a
+              >，请勿附个人信息或未公开材料。
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap"><span>清华大学统计推断复习　·　个人整理</span><a href="#main">回到顶部 ↑</a></div>
+    </footer>
+  </body>
+</html>
